@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Ade Ahmad</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+.login-box {
+    width: 350px;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px #0005;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #243b55;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    outline: none;
+}
+
+.login {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    background: #243b55;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login:hover {
+    background: #141e30;
+}
+
+#pesan {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box" id="loginBox">
+
+    <button class="close" onclick="closeLogin()">×</button>
+
+    <h2>LOGIN</h2>
+
+    <form onsubmit="login(event)">
+
+        <input type="text"
+        id="username"
+        placeholder="Masukkan Username"
+        required>
+
+        <input type="password"
+        id="password"
+        placeholder="Masukkan Password"
+        required>
+
+        <button type="submit" class="login">
+            LOGIN
+        </button>
+
+    </form>
+
+    <div id="pesan"></div>
+
+</div>
+
+<script>
+function closeLogin() {
+    document.getElementById("loginBox").style.display = "none";
+}
+
+function login(event) {
+    event.preventDefault();
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    let pesan = document.getElementById("pesan");
+
+    if (user === "adeahmad" && pass === "ade1234") {
+        pesan.style.color = "green";
+        pesan.innerHTML = "Login Berhasil! Selamat Datang Ade Ahmad.";
+    } else {
+        pesan.style.color = "red";
+        pesan.innerHTML = "Username atau Password Salah!";
+    }
+}
+</script>
+
+</body>
+</html>
